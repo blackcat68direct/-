@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Предложка идей для видеороликов каналов Рыжий Кот 68 и Чёрный Кот 68" />
+  <title>Предложка • Рыжий и Чёрный Кот 68</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://telegram.org/js/telegram-widget.js?22"></script>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow orange"></div>
+  <div class="bg-glow red"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🐱</span>
+      <div class="logo-text">
+        <span class="logo-title">ПРЕДЛОЖКА</span>
+        <span class="logo-sub">РКБК 68</span>
+      </div>
+    </div>
+    <div class="auth-area" id="authArea">
+      <div id="telegramLoginContainer"></div>
+      <div class="user-badge hidden" id="userBadge">
+        <img id="userPhoto" src="" alt="" class="user-photo" />
+        <span id="userName" class="user-name"></span>
+        <button class="btn-logout" id="btnLogout" title="Выйти">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero-title">
+        Предложи идею<br />
+        <span class="accent-orange">для видео</span>
+      </h1>
+      <p class="hero-desc">
+        Выбери канал, войди через Telegram и отправь свою идею.<br />
+        Мы читаем каждое предложение!
+      </p>
+    </section>
+
+    <section class="channels" id="channelsSection">
+      <!-- Рыжий Кот -->
+      <article class="channel-card red-cat" data-channel="Рыжий Кот 68" tabindex="0">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-emoji">🐈</div>
+          <h2 class="card-title">Рыжий Кот 68</h2>
+          <p class="card-sub">Предложка для канала Рыжего Кота</p>
+          <div class="card-btn">
+            <span>Открыть форму</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Чёрный Кот -->
+      <article class="channel-card black-cat" data-channel="Чёрный Кот 68" tabindex="0">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-emoji">🐈‍⬛</div>
+          <h2 class="card-title">Чёрный Кот 68</h2>
+          <p class="card-sub">Предложка для канала Чёрного Кота</p>
+          <div class="card-btn">
+            <span>Открыть форму</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal Form -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <div class="modal-header">
+        <div class="modal-emoji" id="modalEmoji">🐈</div>
+        <h2 class="modal-title" id="modalTitle">Рыжий Кот 68</h2>
+        <p class="modal-sub">Заполни форму и отправь идею</p>
+      </div>
+
+      <form id="proposalForm" novalidate>
+        <input type="hidden" id="channelInput" name="channel" value="" />
+
+        <div class="form-group">
+          <label for="gameInput">Название игры или ссылка на Google Play <span class="req">*</span></label>
+          <input type="text" id="gameInput" name="game" placeholder="Например: Stumble Guys или https://play.google.com/..." required maxlength="300" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="ideaInput">Что нужно делать в этой игре <span class="req">*</span></label>
+          <textarea id="ideaInput" name="idea" rows="4" placeholder="Опиши идею ролика: что снимать, какой челлендж, сюжет..." required maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="durationInput">Примерная длительность видео <span class="req">*</span></label>
+          <div class="duration-options">
+            <button type="button" class="duration-btn" data-value="1 минута">1 мин</button>
+            <button type="button" class="duration-btn" data-value="3 минуты">3 мин</button>
+            <button type="button" class="duration-btn" data-value="5 минут">5 мин</button>
+            <button type="button" class="duration-btn" data-value="10 минут">10 мин</button>
+            <button type="button" class="duration-btn" data-value="15+ минут">15+</button>
+          </div>
+          <input type="text" id="durationInput" name="duration" placeholder="Или укажи своё значение" required maxlength="50" />
+        </div>
+
+        <div class="form-error hidden" id="formError"></div>
+
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <span class="btn-text">Отправить предложение</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </form>
+
+      <div class="success-screen hidden" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h3>Отправлено!</h3>
+        <p>Твоё предложение уже в Telegram.<br />Спасибо, что помогаешь с идеями!</p>
+        <button class="btn-again" id="btnAgain">Отправить ещё одно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth required toast -->
+  <div class="toast hidden" id="toast">
+    <span id="toastText">Сначала войди через Telegram</span>
+  </div>
+
+  <footer class="footer">
+    <p>РКБК 129 • Предложка идей для видео</p>
+  </footer>
+
+  <script>
+    window.BOT_USERNAME = "{{ bot_username }}";
+  </script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
